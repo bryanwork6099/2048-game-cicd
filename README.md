@@ -203,3 +203,53 @@ GitHub: https://github.com/bryanwork6099/2048-game-cicd
 ---
 
 **Disclaimer:** This project is intended for educational and portfolio demonstration purposes. The current deployment uses a publicly accessible ECS task IP address and HTTP. Additional networking, availability, and security controls would be recommended before production use.
+
+## Project Screenshots
+
+The following screenshots provide visual evidence of the deployed application, source code repository, CI/CD pipeline, container image publishing, and ECS deployment.
+
+### 1. Application and Gameplay
+
+**Deployed 2048 Application**
+
+![Deployed 2048 Application](screenshots/01-application.png)
+
+**Gameplay and Features**
+
+![2048 Gameplay](screenshots/02-gameplay.png)
+
+### 2. Source Code Repository
+
+**GitHub Repository**
+
+![GitHub Repository](screenshots/03-github-repository.png)
+
+### 3. CI/CD Pipeline
+
+**AWS CodePipeline — Source, Build, and Deploy**
+
+![AWS CodePipeline](screenshots/04-codepipeline.png)
+
+**AWS CodeBuild — Docker Image Build**
+
+![AWS CodeBuild](screenshots/05-codebuild.png)
+
+### 4. Container Image Management
+
+**Amazon ECR — Published Docker Image**
+
+![Amazon ECR Image](screenshots/06-ecr-image.png)
+
+### 5. Container Deployment
+
+**Amazon ECS Cluster**
+
+![Amazon ECS Cluster](screenshots/07-ecs-cluster.png)
+
+**Amazon ECS Service**
+
+![Amazon ECS Service](screenshots/08-ecs-service.png)
+
+**Amazon ECS Running Task**
+
+![Amazon ECS Running Task](screenshots/09-ecs-running-task.png)
