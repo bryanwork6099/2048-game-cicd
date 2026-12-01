@@ -1,0 +1,99 @@
+{
+  "pipeline": {
+    "name": "2048-game-pipeline",
+    "roleArn": "arn:aws:iam::366554472163:role/codepipeline-2048-game-role",
+    "artifactStore": {
+      "type": "S3",
+      "location": "2048-game-cicd-artifacts-366554472163"
+    },
+    "stages": [
+      {
+        "name": "Source",
+        "actions": [
+          {
+            "name": "GitHubSource",
+            "actionTypeId": {
+              "category": "Source",
+              "owner": "AWS",
+              "provider": "CodeStarSourceConnection",
+              "version": "1"
+            },
+            "runOrder": 1,
+            "configuration": {
+              "ConnectionArn": "arn:aws:codeconnections:ap-southeast-1:366554472163:connection/7de221be-0ede-45f6-a854-1e259d7d657e",
+              "FullRepositoryId": "bryanwork6099/2048-game-cicd",
+              "BranchName": "main",
+              "OutputArtifactFormat": "CODE_ZIP",
+              "DetectChanges": "true"
+            },
+            "outputArtifacts": [
+              {
+                "name": "SourceArtifact"
+              }
+            ],
+            "inputArtifacts": [],
+            "region": "ap-southeast-1",
+            "namespace": "SourceVariables"
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "actions": [
+          {
+            "name": "BuildDockerImage",
+            "actionTypeId": {
+              "category": "Build",
+              "owner": "AWS",
+              "provider": "CodeBuild",
+              "version": "1"
+            },
+            "runOrder": 1,
+            "configuration": {
+              "ProjectName": "2048-game-build"
+            },
+            "inputArtifacts": [
+              {
+                "name": "SourceArtifact"
+              }
+            ],
+            "outputArtifacts": [
+              {
+                "name": "BuildArtifact"
+              }
+            ],
+            "region": "ap-southeast-1"
+          }
+        ]
+      },
+      {
+        "name": "Deploy",
+        "actions": [
+          {
+            "name": "DeployToECS",
+            "actionTypeId": {
+              "category": "Deploy",
+              "owner": "AWS",
+              "provider": "ECS",
+              "version": "1"
+            },
+            "runOrder": 1,
+            "configuration": {
+              "ClusterName": "2048-game-cluster",
+              "ServiceName": "2048-game-service",
+              "FileName": "imagedefinitions.json"
+            },
+            "inputArtifacts": [
+              {
+                "name": "BuildArtifact"
+              }
+            ],
+            "outputArtifacts": [],
+            "region": "ap-southeast-1"
+          }
+        ]
+      }
+    ],
+    "version": 1
+  }
+}
