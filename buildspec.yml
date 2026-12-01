@@ -4,7 +4,6 @@ env:
   variables:
     AWS_REGION: ap-southeast-1
     ECR_REPOSITORY: 2048-game
-    IMAGE_TAG: latest
     CONTAINER_NAME: game-container
 
 phases:
@@ -13,6 +12,7 @@ phases:
       - echo Logging in to Amazon ECR...
       - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
       - REPOSITORY_URI=$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
       - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $REPOSITORY_URI
 
   build:
